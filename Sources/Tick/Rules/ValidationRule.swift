@@ -4,6 +4,7 @@
 //
 
 /// A type-safe validation rule that knows how to evaluate itself against a value.
+/// Error messages are up to the consumer (e.g. a protocol refinement with a localized `error`).
 public protocol ValidationRule: Sendable {
     associatedtype Value: Sendable
 
@@ -13,11 +14,4 @@ public protocol ValidationRule: Sendable {
     /// Whether this rule represents a "required" constraint (skip-if-empty logic).
     var isRequired: Bool { get }
 
-    /// Human-readable error message when this rule fails.
-    var error: String { get }
-}
-
-/// Default error — consumers must provide meaningful messages via extension.
-extension ValidationRule {
-    public var error: String { "" }
 }

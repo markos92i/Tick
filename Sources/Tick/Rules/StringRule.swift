@@ -42,7 +42,7 @@ public enum StringRule: ValidationRule, Sendable {
     /// Valid postal code for the given country and optional province.
     case postalCode(Country, province: String? = nil)
     /// Custom validation — closure must return `true` when the value is valid.
-    case check(@Sendable (String) -> Bool, String)
+    case check(@Sendable (String) -> Bool, LocalizedStringResource)
 
     public func passes(_ value: String) -> Bool {
         switch self {

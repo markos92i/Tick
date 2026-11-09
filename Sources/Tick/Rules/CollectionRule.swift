@@ -17,7 +17,7 @@ public enum CollectionRule<Element: Sendable>: ValidationRule, Sendable {
     /// Exact number of elements.
     case count(Int)
     /// Custom validation — closure receives the full collection, must return `true` when valid.
-    case check(@Sendable ([Element]) -> Bool, String)
+    case check(@Sendable ([Element]) -> Bool, LocalizedStringResource)
 
     public func passes(_ value: [Element]) -> Bool {
         switch self {

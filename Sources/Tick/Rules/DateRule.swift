@@ -14,7 +14,7 @@ public enum DateRule: ValidationRule, Sendable {
     /// Date must fall within the given range.
     case between(ClosedRange<Date>)
     /// Custom validation — closure must return `true` when the value is valid.
-    case check(@Sendable (Date) -> Bool, String)
+    case check(@Sendable (Date) -> Bool, LocalizedStringResource)
 
     public func passes(_ value: Date) -> Bool {
         switch self {

@@ -14,7 +14,7 @@ public enum IntRule: ValidationRule, Sendable {
     /// Value must fall within the given range.
     case between(ClosedRange<Int>)
     /// Custom validation — closure must return `true` when the value is valid.
-    case check(@Sendable (Int) -> Bool, String)
+    case check(@Sendable (Int) -> Bool, LocalizedStringResource)
 
     public func passes(_ value: Int) -> Bool {
         switch self {

@@ -65,7 +65,7 @@ if failures.isEmpty {
 | `.nationalID(.es)` | Spanish DNI/NIE validation |
 | `.socialSecurity(.es)` | Spanish NASS (12-digit mod-97) |
 | `.postalCode(.es)` | Spanish postal code (5 digits, province 01-52) |
-| `.custom(predicate, message)` | Custom closure validator |
+| `.check(predicate, message)` | Custom closure validator; `message` is a `LocalizedStringResource`, so literals are extracted to the caller's String Catalog |
 
 ## Usage Examples
 
