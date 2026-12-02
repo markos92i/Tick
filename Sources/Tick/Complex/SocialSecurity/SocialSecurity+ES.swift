@@ -22,9 +22,11 @@ enum SocialSecurityES {
               province > 0, province <= 52
         else { return false }
 
-        let fullNumber = account < 10_000_000
+        // `isNumber` also accepts non-ASCII numerals, which `Int` can't parse.
+        guard let fullNumber = account < 10_000_000
             ? account + province * 10_000_000
-            : Int(String(cleaned.dropLast(2)))!
+            : Int(String(cleaned.dropLast(2)))
+        else { return false }
 
         return control == fullNumber % 97
     }
